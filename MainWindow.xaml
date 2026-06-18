@@ -1,0 +1,85 @@
+﻿<Window x:Class="zad3_koscheev_var3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:zad3_koscheev_var3"
+        mc:Ignorable="d"
+        Title="Управление отделами (Вариант 3)" Height="600" Width="850"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ЛЕВАЯ ПАНЕЛЬ: Ввод данных -->
+        <GroupBox Grid.Column="0" Grid.Row="0" Header="Добавление отдела" Margin="5">
+            <StackPanel Margin="5">
+                <Label Content="Название:"/>
+                <TextBox x:Name="txtName" Text="Новый отдел" Margin="0,0,0,5"/>
+
+                <Label Content="Базовый оклад:"/>
+                <TextBox x:Name="txtSalary" Text="50000" Margin="0,0,0,5"/>
+
+                <Label Content="Коэффициент:"/>
+                <TextBox x:Name="txtCoeff" Text="30" Margin="0,0,0,5"/>
+
+                <Label Content="Кол-во сотрудников:"/>
+                <TextBox x:Name="txtCount" Text="25" Margin="0,0,0,5"/>
+
+                <Label Content="Руководитель:"/>
+                <TextBox x:Name="txtHead" Text="Иванов" Margin="0,0,0,10"/>
+
+                <CheckBox x:Name="chkHazard" Content="С вредностью" Margin="0,5"/>
+
+                <StackPanel x:Name="pnlHazard" Visibility="Collapsed">
+                    <Label Content="Уровень вредности (0-3):"/>
+                    <TextBox x:Name="txtHazard" Text="2"/>
+                    <TextBlock Text="0-нет, 1-низкая, 2-средняя, 3-высокая" 
+                               FontSize="10" Foreground="Gray"/>
+                </StackPanel>
+
+                <Button x:Name="btnAdd" Content="Добавить отдел" Height="30" 
+                        Click="BtnAdd_Click" Margin="0,10,0,5"/>
+
+                <Button x:Name="btnRemove" Content="Удалить выбранный" Height="30" 
+                        Click="BtnRemove_Click" Margin="0,5"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- ПРАВАЯ ПАНЕЛЬ: Список -->
+        <GroupBox Grid.Column="1" Grid.Row="0" Header="Список отделов" Margin="5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <ListBox x:Name="lstDepts" Grid.Row="0" Margin="5" 
+                         SelectionChanged="LstDepts_SelectionChanged"/>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="5">
+                    <Button x:Name="btnInfo" Content="Информация" Width="100" Click="BtnInfo_Click"/>
+                    <Button x:Name="btnRefresh" Content="Обновить" Width="80" Click="BtnRefresh_Click" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- НИЖНЯЯ ПАНЕЛЬ: LINQ операции -->
+        <GroupBox Grid.Column="0" Grid.Row="1" Grid.ColumnSpan="2" Header="LINQ операции" Margin="5">
+            <StackPanel Orientation="Horizontal" Margin="5">
+                <Button x:Name="btnFilterQ" Content="Q > 5 000 000" Click="BtnFilterQ_Click" Margin="0,0,5,0"/>
+                <Button x:Name="btnSort" Content="Сортировка по Q" Click="BtnSort_Click" Margin="0,0,5,0"/>
+                <Button x:Name="btnFilterEmp" Content="Сотр. 10-50" Click="BtnFilterEmp_Click" Margin="0,0,5,0"/>
+                <Button x:Name="btnMax" Content="Max / Avg Q" Click="BtnMax_Click" Margin="0,0,5,0"/>
+                <TextBlock x:Name="txtStatus" Text="Готово" Margin="20,0,0,0" Foreground="Green"/>
+            </StackPanel>
+        </GroupBox>
+    </Grid>
+</Window>
